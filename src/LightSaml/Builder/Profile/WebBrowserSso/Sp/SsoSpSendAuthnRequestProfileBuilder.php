@@ -37,6 +37,9 @@ class SsoSpSendAuthnRequestProfileBuilder extends AbstractProfileBuilder
     {
         $result = parent::buildContext();
 
+        //idt override the entityid with the own container entity id
+        $result->getOwnEntityContext()->getEntityDescriptor()->setEntityID($this->container->getOwnContainer()->getOwnEntityId());
+
         $idpEd = $this->container->getPartyContainer()->getIdpEntityDescriptorStore()->get($this->idpEntityId);
         if (false == $idpEd) {
             throw new \RuntimeException(sprintf('Unknown IDP "%s"', $this->idpEntityId));
